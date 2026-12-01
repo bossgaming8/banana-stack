@@ -23,6 +23,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -39,11 +40,24 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class ShowcaseRecorder implements FabricClientGameTest {
 	private static final Path NOTES = Path.of("showcase-notes");
-	/** Minecraft picks one of 18 default skins from the UUID's hash; these are the slots of the ones used here. */
+	/**
+	 * Minecraft picks one of 18 default skins from the UUID's hash; these are the slots of the ones used here. With
+	 * {@code -Dbananastack.skins} the players wear the skins in that folder instead (see ShowcaseSkins).
+	 */
 	private static final int[] SKINS = {15, 0, 17, 7, 5, 12, 2, 13, 1, 16, 11};
 	private static final String[] NAMES = {"Banana", "Peel", "Toast", "Crust", "Honey", "Jam", "Butter", "Crumb", "Bread", "Sugar", "Split"};
 
 	private static int joined;
+
+	/** The showcase player number for {@code name}, or -1 if it isn't one. */
+	static int indexOf(String name) {
+		for (int i = 0; i < NAMES.length; i++) {
+			if (NAMES[i].equals(name)) {
+				return i;
+			}
+		}
+		return -1;
+	}
 
 	/** Spots on the Banana Sandwich hub's plaza (see the "scout" shot), clear of buildings, with the banana to the west. */
 	private static final Vec3 TOWER = new Vec3(-28.5, 61.0, 2.5);
@@ -292,6 +306,10 @@ public final class ShowcaseRecorder implements FabricClientGameTest {
 		int n = joined++ % NAMES.length;
 		ServerPlayer player = TestPlayers.join(server.overworld(), NAMES[n], skinnedUuid(NAMES[n], SKINS[n]), at, yaw);
 		player.setGameMode(GameType.ADVENTURE);
+		// Test players start with every outer skin layer (jacket, sleeves, hat) hidden; show them all.
+		ClientInformation shown = ClientInformation.createDefault();
+		player.updateOptions(new ClientInformation(shown.language(), shown.viewDistance(), shown.chatVisibility(), shown.chatColors(), 0x7F,
+				shown.mainHand(), shown.textFilteringEnabled(), shown.allowsListing(), shown.particleStatus()));
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "team join showcase " + NAMES[n]);
 		return player;
 	}

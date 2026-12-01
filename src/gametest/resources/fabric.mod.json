@@ -13,6 +13,9 @@
 			"dev.bhored.bananastack.test.ShowcaseRecorder"
 		]
 	},
+	"mixins": [
+		"bananastack-test.mixins.json"
+	],
 	"depends": {
 		"bananastack": "*"
 	}

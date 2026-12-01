@@ -24,7 +24,8 @@ fabricApi {
 }
 
 // ./gradlew runClientGameTest -Pshowcase films the Modrinth screenshots and clip instead of running the tests. It needs a
-// local showcase/ folder (not in git): world/ to film in, mods/ with Sodium and Iris, and shaderpacks/.
+// local showcase/ folder (not in git): world/ to film in, mods/ with Sodium and Iris, shaderpacks/, and optionally
+// skins/ with PNG skins for the players.
 if (project.hasProperty('showcase')) {
 	dependencies {
 		localRuntime fileTree(dir: 'showcase/mods', include: '*.jar')
@@ -50,6 +51,10 @@ if (project.hasProperty('showcase')) {
 		maxHeapSize = '6G'
 		jvmArgs '-Dbananastack.showcase=true'
 		jvmArgs "-Dbananastack.shots=${project.findProperty('shots') ?: 'tower,tall,piggyback,shake,clip,icon,keyed'}"
+		// Optional: PNG skins for the players (showcase/skins), worn in file-name order.
+		if (file('showcase/skins').isDirectory()) {
+			jvmArgs "-Dbananastack.skins=${file('showcase/skins').absolutePath}"
+		}
 	}
 }
 

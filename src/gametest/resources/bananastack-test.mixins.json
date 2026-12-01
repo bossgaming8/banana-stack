@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "dev.bhored.bananastack.test.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"PlayerInfoSkinMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -55,7 +55,7 @@ def stills():
         Image.open(SHOTS / f"showcase-{shot}.png").convert("RGB").save(GALLERY / f"{index:02d}-{shot}.png")
 
 
-def cutout(shot, floor_y=870):
+def cutout(shot, floor_y=915, floor_from=845):
     """The players in a keyed shot, cut out of the magenta wall behind them."""
     image = Image.open(SHOTS / f"showcase-{shot}.png").convert("RGB")
     window = image.crop((image.width // 2 - 300, 0, image.width // 2 + 300, floor_y))
@@ -66,8 +66,19 @@ def cutout(shot, floor_y=870):
         for x in range(width):
             hue, saturation, value = colorsys.rgb_to_hsv(*(channel / 255 for channel in pixels[x, y]))
             wall = 0.76 < hue < 0.92 and saturation > 0.3 and value > 0.12
-            floor = saturation < 0.12 and value > 0.55
+            # Grey floor only shows from floor_from down, around the feet; higher up, white is clothing.
+            floor = y >= floor_from and saturation < 0.15 and value > 0.25
             keep[y][x] = not (wall or floor)
+
+    # Around the feet, keep only the columns the bottom player's legs fill just above the floor, so the floor's edge goes.
+    if floor_from < height:
+        legs = [x for x in range(width) for y in range(max(0, floor_from - 30), floor_from) if keep[y][x]]
+        if legs:
+            left, right = min(legs), max(legs)
+            for y in range(floor_from, height):
+                for x in range(width):
+                    if x < left or x > right:
+                        keep[y][x] = False
 
     # Only big connected shapes are players; specks of floor at the edges are dropped.
     mask = Image.new("L", window.size, 0)
@@ -107,18 +118,17 @@ def sunburst(size):
 
 
 def icon():
-    """A three-player stack as a sticker on a banana sunburst."""
+    """A three-player stack on a banana sunburst, with a soft shadow and no outline."""
     size = 512
     players = cutout("keyed-3-a290")
+    # Drop the one-pixel fringe the magenta wall leaves around the players.
+    alpha = players.split()[3].filter(ImageFilter.MinFilter(3))
+    players.putalpha(alpha)
     height = int(size * 0.88)
     players = players.resize((max(1, round(players.width * height / players.height)), height), Image.LANCZOS)
 
-    grow = size // 80
-    pad = grow + 2
+    pad = size // 40
     sticker = Image.new("RGBA", (players.width + pad * 2, players.height + pad * 2))
-    outline = Image.new("RGBA", players.size, (43, 27, 14, 255))
-    outline.putalpha(players.split()[3].filter(ImageFilter.MaxFilter(grow * 2 + 1)))
-    sticker.alpha_composite(outline, (pad, pad))
     sticker.alpha_composite(players, (pad, pad))
     shadow = Image.new("RGBA", sticker.size, (120, 60, 0, 0))
     shadow.putalpha(sticker.split()[3].filter(ImageFilter.GaussianBlur(size / 60)).point(lambda value: int(value * 0.45)))
