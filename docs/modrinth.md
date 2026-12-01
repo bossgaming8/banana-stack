@@ -68,8 +68,6 @@ The first time someone hops on you, you're told how to shake them off. Type `/st
 
 ## Play on Banana Sandwich SMP
 
-[![Banana Sandwich SMP](https://raw.githubusercontent.com/bossgaming8/banana-stack/main/docs/assets/banana-sandwich-smp.gif)](https://discord.gg/bananasandwich)
-
 Banana Stack is made by Bhored for **Banana Sandwich SMP**, a mature (18+), Hermitcraft-inspired vanilla server with proximity voice chat, built around genuine collaboration and fun.
 
 **[Visit bananasandwich.us](https://www.bananasandwich.us)** or **[apply on our Discord](https://discord.gg/bananasandwich)** to join.
