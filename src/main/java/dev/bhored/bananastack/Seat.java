@@ -1,7 +1,6 @@
 package dev.bhored.bananastack;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Interaction;
@@ -59,7 +58,7 @@ public final class Seat extends Interaction {
 
 	/** The lift that keeps the carrier's eyes out of the rider's hitbox. */
 	double openLift(Entity carrier, Entity rider) {
-		return Mth.clamp(carrier.getEyeHeight() + EYE_CLEARANCE - this.riderFeetOffset(carrier, rider), 0.0, 1.5);
+		return Math.clamp(carrier.getEyeHeight() + EYE_CLEARANCE - this.riderFeetOffset(carrier, rider), 0.0, 1.5);
 	}
 
 	@Override

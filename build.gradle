@@ -63,8 +63,6 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// LuckPerms and other permission mods read the bananastack.* nodes through this; it's tiny, so it ships inside the jar.
-	include(implementation("me.lucko:fabric-permissions-api:${project.permissions_api_version}"))
 }
 
 processResources {

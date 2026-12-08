@@ -10,7 +10,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.util.Mth;
 
 /** Server settings, stored in config/bananastack.json. */
 public final class StackConfig {
@@ -53,7 +52,7 @@ public final class StackConfig {
 				return false;
 			}
 		}
-		loaded.behindAngle = Mth.clamp(loaded.behindAngle, 0.0F, 180.0F);
+		loaded.behindAngle = Math.clamp(loaded.behindAngle, 0.0F, 180.0F);
 		loaded.maxStackSize = Math.max(0, loaded.maxStackSize);
 		current = loaded;
 		save();

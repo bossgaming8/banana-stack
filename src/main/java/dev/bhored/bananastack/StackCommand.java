@@ -4,7 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import me.lucko.fabric.api.permissions.v0.Permissions;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
@@ -22,19 +22,19 @@ final class StackCommand {
 
 	static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralCommandNode<CommandSourceStack> root = dispatcher.register(Commands.literal("bananastack")
-			.requires(Permissions.require("bananastack.command", true))
+			.requires(PermissionPredicates.require(BananaStack.COMMAND, true))
 			.executes(StackCommand::help)
 			.then(Commands.literal("toggle").executes(context -> setRiding(context, null)))
 			.then(Commands.literal("on").executes(context -> setRiding(context, true)))
 			.then(Commands.literal("off").executes(context -> setRiding(context, false)))
 			.then(Commands.literal("reload")
-				.requires(Permissions.require("bananastack.command.reload", PermissionLevel.GAMEMASTERS))
+				.requires(PermissionPredicates.require(BananaStack.COMMAND_RELOAD, PermissionLevel.GAMEMASTERS))
 				.executes(StackCommand::reload)));
 
 		// The short name is nicer to type, but another mod may already own it.
 		if (dispatcher.getRoot().getChild("stack") == null) {
 			dispatcher.register(Commands.literal("stack")
-				.requires(Permissions.require("bananastack.command", true))
+				.requires(PermissionPredicates.require(BananaStack.COMMAND, true))
 				.executes(StackCommand::help)
 				.redirect(root));
 		}
