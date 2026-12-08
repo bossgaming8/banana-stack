@@ -43,14 +43,14 @@ The first time someone hops on you, you're told how to shake them off, and `/sta
 
 ## Permissions
 
-With LuckPerms or another permissions mod, these nodes are checked. Everything is allowed by default except reloading.
+With a permissions mod that supports Fabric's permission system, these nodes are checked (on 26.4 they are written `bananastack:ride`, with a colon). Everything is allowed by default except reloading.
 
 | Node | Default | |
 |---|---|---|
-| `bananastack.ride` | everyone | Hop on other players |
-| `bananastack.carry` | everyone | Be ridden |
-| `bananastack.command` | everyone | Use `/stack` |
-| `bananastack.command.reload` | operators | Use `/stack reload` |
+| `bananastack:ride` | everyone | Hop on other players |
+| `bananastack:carry` | everyone | Be ridden |
+| `bananastack:command` | everyone | Use `/stack` |
+| `bananastack:command.reload` | operators | Use `/stack reload` |
 
 ## Config
 
@@ -68,7 +68,7 @@ With LuckPerms or another permissions mod, these nodes are checked. Everything i
 
 ## Requirements
 
-- Minecraft 26.3 with Fabric Loader 0.19.5 or newer
+- Minecraft 26.4 with Fabric Loader 0.20.1 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 
 Install it on the server. Players connect with a normal vanilla client. It also works in singleplayer and LAN worlds if you install it in your own game.

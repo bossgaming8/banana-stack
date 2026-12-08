@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (Minecraft 26.4)
+
+Updated for Minecraft 26.4. Nothing changes in how riding and stacking work.
+
+- Permission checks now use the permission system built into Fabric API, so the separate permissions library is gone. The nodes are written `bananastack:ride`, `bananastack:carry`, `bananastack:command` and `bananastack:command.reload`.
+
 ## 1.0.0 (Minecraft 26.3)
 
 The first release.

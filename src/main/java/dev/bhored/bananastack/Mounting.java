@@ -6,7 +6,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -99,10 +98,10 @@ final class Mounting {
 		if (Vanish.isVanished(rider) || Vanish.isVanished(clicked) || Vanish.isVanished(bottom)) {
 			return Refusal.BUSY;
 		}
-		if (!Permissions.check(rider, "bananastack.ride", true)) {
+		if (!rider.checkPermission(BananaStack.RIDE, true)) {
 			return Refusal.NOT_ALLOWED;
 		}
-		if (!RidingPreference.allows(top) || !Permissions.check(top, "bananastack.carry", true)) {
+		if (!RidingPreference.allows(top) || !top.checkPermission(BananaStack.CARRY, true)) {
 			return Refusal.TURNED_OFF;
 		}
 		// Holding sneak is how the bottom player shakes people off, so it also means "not now".

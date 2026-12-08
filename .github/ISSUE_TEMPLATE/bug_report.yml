@@ -23,14 +23,14 @@ body:
     id: bananastack-version
     attributes:
       label: Banana Stack version
-      placeholder: 1.0.0+26.3
+      placeholder: 1.0.1+26.4
     validations:
       required: true
   - type: input
     id: minecraft-version
     attributes:
       label: Minecraft and Fabric Loader versions
-      placeholder: Minecraft 26.3, Fabric Loader 0.19.5
+      placeholder: Minecraft 26.4, Fabric Loader 0.20.1
     validations:
       required: true
   - type: textarea

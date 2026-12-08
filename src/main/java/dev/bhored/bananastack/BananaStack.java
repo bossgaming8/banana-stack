@@ -14,6 +14,12 @@ public final class BananaStack implements ModInitializer {
 	public static final String MOD_ID = "bananastack";
 	public static final Logger LOGGER = LoggerFactory.getLogger("Banana Stack");
 
+	// Permission nodes (Fabric's own permission API, which LuckPerms and other permission mods plug into on 26.4).
+	public static final Identifier RIDE = Identifier.fromNamespaceAndPath(MOD_ID, "ride");
+	public static final Identifier CARRY = Identifier.fromNamespaceAndPath(MOD_ID, "carry");
+	public static final Identifier COMMAND = Identifier.fromNamespaceAndPath(MOD_ID, "command");
+	public static final Identifier COMMAND_RELOAD = Identifier.fromNamespaceAndPath(MOD_ID, "command.reload");
+
 	@Override
 	public void onInitialize() {
 		StackConfig.load();
