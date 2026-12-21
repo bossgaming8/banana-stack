@@ -7,30 +7,70 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Everything Banana Stack says to players, in the Banana Sandwich colours. */
+/**
+ * Everything Banana Stack says to players, in the Banana Sandwich chat colours (owner's V1 on the missed-lines sheet,
+ * 21 Dec 2026): names white, action-bar words and dots quiet grey, chat sentences light grey, buttons aqua and
+ * underlined, nothing gold, yellow or bold. A chat line starts with the source word {@code [Stack]}.
+ */
 final class Messages {
-	static final int BANANA = 0xFFD84D;
-	static final int CREAM = 0xFBEFB6;
-	static final int PEEL = 0xF6AB1A;
-	static final int TOAST = 0xD4962F;
+	/** Player names, and keys and commands in chat. */
+	static final int NAME = 0xFFFFFF;
+	/** Action-bar words, the dots between them, and keys in the action bar. */
+	static final int QUIET = 0x9AA5B5;
+	/** Sentences in chat. */
+	static final int BODY = 0xC3CCD8;
+	/** The brackets around the source word. */
+	static final int BRACKET = 0x8E98A8;
+	/** The source word {@code Stack}, and "on". */
+	static final int MINT = 0x9BFFCB;
+	/** Buttons: underlined, never bold. */
+	static final int BUTTON = 0x7FE3FF;
 
 	private Messages() {
 	}
 
+	/** Action-bar words. */
 	static MutableComponent text(String text) {
-		return Component.literal(text).withColor(CREAM);
+		return Component.literal(text).withColor(QUIET);
+	}
+
+	/** Chat sentences. */
+	static MutableComponent body(String text) {
+		return Component.literal(text).withColor(BODY);
 	}
 
 	static MutableComponent name(ServerPlayer player) {
-		return Component.literal(player.getPlainTextName()).withColor(BANANA);
+		return Component.literal(player.getPlainTextName()).withColor(NAME);
 	}
 
+	/** A key in the action bar, as quiet as the words around it ("Riding Bhored · Shift to hop off"). */
 	static MutableComponent key(String key) {
-		return Component.keybind(key).withColor(BANANA);
+		return Component.keybind(key).withColor(QUIET);
+	}
+
+	/** A key in chat, white. */
+	static MutableComponent chatKey(String key) {
+		return Component.keybind(key).withColor(NAME);
+	}
+
+	/** {@code [Stack] } at the start of a chat line. */
+	static MutableComponent source() {
+		return Component.literal("[").withColor(BRACKET)
+			.append(Component.literal("Stack").withColor(MINT))
+			.append(Component.literal("] ").withColor(BRACKET));
+	}
+
+	/** An aqua underlined button that runs {@code command}. */
+	static MutableComponent button(String label, String command, String hover) {
+		return Component.literal(label).withStyle(style -> style
+			.withColor(BUTTON)
+			.withUnderlined(true)
+			.withClickEvent(new ClickEvent.RunCommand(command))
+			.withHoverEvent(new HoverEvent.ShowText(body(hover))));
 	}
 
 	private static MutableComponent dot() {
-		return Component.literal("  ·  ").withColor(TOAST);
+		return Component.literal(" · ").withColor(QUIET);
 	}
 
 	private static void actionBar(ServerPlayer player, Component message) {
@@ -58,16 +98,10 @@ final class Messages {
 		if (!StackConfig.get().messages) {
 			return;
 		}
-		MutableComponent off = Component.literal("/stack off").withStyle(style -> style
-			.withColor(BANANA)
-			.withUnderlined(true)
-			.withClickEvent(new ClickEvent.RunCommand("/stack off"))
-			.withHoverEvent(new HoverEvent.ShowText(text("Stop people from riding you"))));
-		player.sendSystemMessage(Component.literal("Banana Stack ").withColor(PEEL)
-			.append(text("» "))
-			.append(key("key.sneak"))
-			.append(text(" shakes everyone off your head. Rather not be ridden? "))
-			.append(off));
+		player.sendSystemMessage(source()
+			.append(chatKey("key.sneak"))
+			.append(body(" shakes everyone off your head. Rather not be ridden? "))
+			.append(button("/stack off", "/stack off", "Stop people from riding you")));
 	}
 
 	static void refused(ServerPlayer rider, Mounting.Refusal refusal, ServerPlayer other, int maxStackSize) {
