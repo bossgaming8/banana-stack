@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (Minecraft 26.4)
+
+New message colours to match the server's chat. Nothing changes in how riding and stacking work.
+
+- Names are white; the action-bar words and the dots between them are a quiet grey (`Riding Bhored · Shift to hop off`).
+- Chat lines start with `[Stack]` and use a light grey, with buttons (`/stack off`, `Turn off`) in aqua and underlined.
+- No gold, yellow or orange text, and nothing bold.
+
 ## 1.0.1 (Minecraft 26.4)
 
 Updated for Minecraft 26.4. Nothing changes in how riding and stacking work.
